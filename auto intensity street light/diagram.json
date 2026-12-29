@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "author": "ECE Student",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -20,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 100,
+      "left": 300,
+      "attrs": { "color": "white" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 180,
+      "left": 300,
+      "attrs": { "color": "white" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 260,
+      "left": 300,
+      "attrs": { "color": "white" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 100,
+      "left": 400,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 180,
+      "left": 400,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 260,
+      "left": 400,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    ["ldr:VCC", "uno:5V", "red", []],
+    ["ldr:GND", "uno:GND.1", "black", []],
+    ["ldr:AO", "uno:A0", "green", []],
+
+    ["uno:3", "led1:A", "green", []],
+    ["led1:C", "r1:1", "green", []],
+    ["r1:2", "uno:GND.1", "black", []],
+
+    ["uno:5", "led2:A", "green", []],
+    ["led2:C", "r2:1", "green", []],
+    ["r2:2", "uno:GND.1", "black", []],
+
+    ["uno:6", "led3:A", "green", []],
+    ["led3:C", "r3:1", "green", []],
+    ["r3:2", "uno:GND.1", "black", []]
+  ],
+  "dependencies": {}
+}
